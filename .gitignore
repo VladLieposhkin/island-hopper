@@ -14,6 +14,8 @@ playwright/.cache/
 
 # Logs and local environment
 *.log
+# ...except evidence, which is committed with the change
+!.verification/**
 .env
 .env.*
 .DS_Store

@@ -17,7 +17,8 @@ export default defineConfig({
     // Builds and serves the production bundle so e2e tests exercise what ships.
     command: `npm run build && npm run preview -- --port ${port} --strictPort`,
     url: `http://localhost:${port}`,
-    reuseExistingServer: !process.env.CI,
+    // Always start a fresh server, so tests never run against an old build left on the port.
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 });
