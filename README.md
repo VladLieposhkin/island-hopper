@@ -91,7 +91,11 @@ src/
 tests/
   unit/ component/ e2e/
 .verification/         Where your pack saves its evidence (see its README)
+AGENTS.md              Project context and the evidence adapter for agents
+CLAUDE.md              Loads AGENTS.md into Claude Code
 ```
+
+`AGENTS.md` is this repository's **stack adapter**: it tells your pack how to produce each type of evidence here (tests, runtime observations, static checks), and which command verifies the project. Your pack should read it rather than hard-code island-hopper's commands, so the same pack can work on another repository.
 
 Installing a pack with `apm install` adds `apm.yml`, `apm.lock.yaml` and `.claude/` to your checkout. `.gitignore` keeps them out of your commits.
 
