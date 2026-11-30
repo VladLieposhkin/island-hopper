@@ -1,18 +1,17 @@
 # .verification
 
-Delivery packages may write verification evidence here: command logs, test reports, screenshots and summaries.
+Your pack can save its evidence here: what it ran, what passed, screenshots, and a short report saying how each acceptance criterion was met.
 
-Everything in this directory except this README is ignored by Git (see `.gitignore`). That keeps each evaluation's evidence on the machine where it was produced and stops one run's evidence from leaking into another branch.
+Commit the evidence with the change, so it stays with the work and shows up in your pull request.
 
-Suggested layout, one folder per run:
+One folder per issue keeps things tidy, for example:
 
 ```text
 .verification/
-  TRIP-001/
-    2026-11-30T14-05-00Z/
-      summary.md
-      verify.log
-      screenshots/
+  issue-1/
+    report.md
+    verify.log
+    screenshots/
 ```
 
-Reviewers: evidence here is a claim made by the package. Reproduce it with `npm run verify` and a manual check before relying on it. Run `git clean -fdx` before each new evaluation so no earlier evidence remains. See [docs/evaluation.md](../docs/evaluation.md).
+The layout is up to you. Whatever your pack writes here is a claim. Check it against the app and `npm run verify` before you trust it.

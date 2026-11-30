@@ -2,7 +2,7 @@
   "name": "island-hopper",
   "version": "1.0.0",
   "private": true,
-  "description": "A small Cyprus-themed trip builder used as the target application for evaluating apm-marketplace delivery packages.",
+  "description": "Cyprus trip builder: the practice app for the Cyprus AI Upskilling Program.",
   "license": "MIT",
   "type": "module",
   "engines": {
