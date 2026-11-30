@@ -12,7 +12,7 @@ It's the practice app for the **Cyprus AI Upskilling Program**. You won't build 
 
 1. **Fork this repository** and clone your fork.
 2. **Turn on Issues in your fork.** Forks start with Issues switched off: go to **Settings → General → Features** and tick **Issues**.
-3. **Read the starter issue**, [Trip postcard (#1)](https://github.com/calum-tomeny-epam/island-hopper/issues/1). It's a small, fun feature with clear acceptance criteria.
+3. **Read the starter issue**, [Trip postcard (#1)](https://github.com/calum-tomeny-epam/island-hopper/issues/1). It's a small, fun feature written as a **spec** ([spec-driven development](https://github.com/github/spec-kit)): it says what to build and why, with testable acceptance criteria, and leaves the how to your pack.
 4. **Copy it into your fork.** Open a new issue in your fork and paste the part of #1 between the ✂️ lines. Your pack will work from that issue.
 5. **Build your pack** in [apm-marketplace](https://github.com/calum-tomeny-epam/apm-marketplace). Its README explains what APM is, how to make a pack, and how to install it here.
 6. **Deliver the issue.** In your fork, ask your pack to deliver it:
@@ -25,6 +25,19 @@ It's the practice app for the **Cyprus AI Upskilling Program**. You won't build 
 7. **Check its work.** Run the app, read the diff, run `npm run verify` yourself, and compare what the pack claims with what you see.
 
 There's no single right answer. How your pack plans, tests, proves and reflects is up to you.
+
+The program runs over four weeks. See the [curriculum](https://github.com/calum-tomeny-epam/apm-marketplace/blob/main/docs/curriculum.md) for what to do each week.
+
+## New to this? Start here
+
+- [Claude Code overview](https://code.claude.com/docs/en/overview) and [skills](https://code.claude.com/docs/en/skills): the agent and how `/deliver-item` works
+- [APM documentation](https://microsoft.github.io/apm/): packaging and installing agent skills
+- [GitHub Spec Kit](https://github.com/github/spec-kit): spec-driven development
+- [Testing Library guiding principles](https://testing-library.com/docs/guiding-principles) and [Playwright](https://playwright.dev/docs/intro): how this app is tested
+- [WCAG 2.2 at a glance](https://www.w3.org/WAI/standards-guidelines/wcag/glance/): the accessibility basics the app follows
+- [GitHub CLI manual](https://cli.github.com/manual/): reading issues from the terminal
+
+More in the marketplace's [resources page](https://github.com/calum-tomeny-epam/apm-marketplace/blob/main/docs/resources.md).
 
 ## Running the app
 
