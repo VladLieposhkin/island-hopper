@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { findDestination } from '../data/destinations';
 import { formatStopCount, type Direction, type Trip } from '../lib/trip';
 import ResetConfirmation from './ResetConfirmation';
+import TripMap from './TripMap';
 
 interface TripPanelProps {
   trip: Trip;
@@ -88,6 +89,8 @@ export default function TripPanel({ trip, status, onRemove, onMove, onReset }: T
       <p role="status" className="trip__status">
         {status}
       </p>
+
+      <TripMap trip={trip} />
 
       {trip.length === 0 ? (
         <p className="trip__empty">Your trip is empty. Add a destination to start planning.</p>

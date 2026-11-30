@@ -10,6 +10,8 @@ export interface Destination {
   emoji: string;
   /** Text alternative describing the emoji. */
   emojiLabel: string;
+  /** Approximate location, used to place the destination on the trip map. */
+  coordinates: { lat: number; lon: number };
 }
 
 export const DESTINATIONS: readonly Destination[] = [
@@ -20,6 +22,7 @@ export const DESTINATIONS: readonly Destination[] = [
     description: 'Wander the old town inside its Venetian walls and browse busy little streets.',
     emoji: '🏙️',
     emojiLabel: 'City buildings',
+    coordinates: { lat: 35.17, lon: 33.36 },
   },
   {
     id: 'larnaca',
@@ -28,6 +31,7 @@ export const DESTINATIONS: readonly Destination[] = [
     description: 'Stroll the palm-lined seafront and look out for flamingos on the salt lake.',
     emoji: '🦩',
     emojiLabel: 'Flamingo',
+    coordinates: { lat: 34.92, lon: 33.63 },
   },
   {
     id: 'limassol',
@@ -36,6 +40,7 @@ export const DESTINATIONS: readonly Destination[] = [
     description: 'Walk the marina, explore the castle and enjoy a long promenade by the sea.',
     emoji: '⛵',
     emojiLabel: 'Sailing boat',
+    coordinates: { lat: 34.68, lon: 33.04 },
   },
   {
     id: 'paphos',
@@ -44,6 +49,7 @@ export const DESTINATIONS: readonly Destination[] = [
     description: 'Discover ancient mosaics, tombs and a harbour fort full of stories.',
     emoji: '🏛️',
     emojiLabel: 'Ancient columns',
+    coordinates: { lat: 34.77, lon: 32.42 },
   },
   {
     id: 'troodos',
@@ -52,6 +58,7 @@ export const DESTINATIONS: readonly Destination[] = [
     description: 'Breathe pine-scented air on cool mountain trails and visit hillside villages.',
     emoji: '⛰️',
     emojiLabel: 'Mountain',
+    coordinates: { lat: 34.93, lon: 32.88 },
   },
   {
     id: 'ayia-napa',
@@ -60,6 +67,7 @@ export const DESTINATIONS: readonly Destination[] = [
     description: 'Swim in clear water and walk the sea caves along the rocky coastline.',
     emoji: '🏖️',
     emojiLabel: 'Beach with umbrella',
+    coordinates: { lat: 34.99, lon: 34.00 },
   },
 ];
 

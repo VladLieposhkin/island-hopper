@@ -349,6 +349,67 @@ h2 {
   gap: 0.5rem;
 }
 
+/* Trip map */
+
+.trip-map {
+  margin: var(--space) 0 0;
+}
+
+.trip-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.trip-map__sea {
+  fill: var(--sea-light);
+}
+
+.trip-map__land {
+  fill: var(--sand);
+  stroke: var(--sand-dark);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.trip-map__route {
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trip-map__place circle {
+  fill: var(--ink-muted);
+}
+
+.trip-map__place--stop circle {
+  fill: var(--sea);
+  stroke: var(--white);
+  stroke-width: 1.5;
+}
+
+.trip-map__label {
+  font-size: 8.5px;
+  font-weight: 600;
+  fill: var(--ink-muted);
+  text-anchor: middle;
+}
+
+.trip-map__place--stop .trip-map__label {
+  fill: var(--sea-dark);
+}
+
+.trip-map__number {
+  font-size: 8px;
+  font-weight: 700;
+  fill: var(--white);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
 /* Footer */
 
 .site-footer {

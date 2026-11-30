@@ -168,4 +168,22 @@ describe('Island Hopper', () => {
     expect(tripStops()).toEqual(['Ayia Napa', 'Nicosia']);
     expect(within(tripRegion()).getByText('2 stops')).toBeInTheDocument();
   });
+
+  it('shows the trip on a map of Cyprus, numbered in trip order', async () => {
+    const { user } = setup();
+    const map = within(tripRegion()).getByRole('img', { name: /^Map of Cyprus/ });
+    expect(map).toHaveAccessibleName('Map of Cyprus showing the six destinations. Your trip has no stops yet.');
+    expect(map.querySelectorAll('[data-place]')).toHaveLength(6);
+
+    await user.click(screen.getByRole('button', { name: 'Add Paphos to My Trip' }));
+    expect(map).toHaveAccessibleName('Map of Cyprus showing your trip: Paphos.');
+
+    await user.click(screen.getByRole('button', { name: 'Add Nicosia to My Trip' }));
+    await user.click(screen.getByRole('button', { name: 'Move Nicosia up' }));
+    expect(map).toHaveAccessibleName('Map of Cyprus showing your route: Nicosia, then Paphos.');
+    expect(map.querySelector('[data-place="nicosia"] .trip-map__number')).toHaveTextContent('1');
+    expect(map.querySelector('[data-place="paphos"] .trip-map__number')).toHaveTextContent('2');
+    expect(map.querySelector('[data-place="troodos"] .trip-map__number')).toBeNull();
+    expect(map.querySelector('.trip-map__route')).toBeInTheDocument();
+  });
 });
