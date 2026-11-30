@@ -26,5 +26,10 @@ Thumbs.db
 !.vscode/extensions.json
 .idea/
 
-# APM package downloads (re-created by `apm install`)
+# Installed delivery packs. `apm install` writes these into your checkout;
+# they belong to your pack, not to the app, so they stay out of delivery commits
+# and don't leave the working tree dirty.
 apm_modules/
+/apm.yml
+/apm.lock.yaml
+/.claude/
