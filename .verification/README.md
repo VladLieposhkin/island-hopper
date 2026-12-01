@@ -9,8 +9,9 @@ Every pack must leave at least this ([required evidence](https://github.com/calu
   issue-1/
     report.md        Run details, and each acceptance criterion as Met, Not met or Not verified, with evidence
     ledger.md        A timeline of what the agent did, written as it went
-    verify.log       The full output of the final npm run verify (the adapter's verify command)
-    screenshots/     Runtime observations: the feature in the running app (including at 320 px wide when the issue asks)
+    verify.log       The full output of the final npm run verify
+    screenshots/     Runtime observations: the feature in the running app, at desktop size and 320 px wide
+    video/           A recording of each walkthrough (npm run evidence writes both folders; see AGENTS.md)
     transcript.md    The saved agent session (/export in Claude Code)
     plan.md          Recommended: the plan, written before any code
     tasks.md         Recommended: the checklist, ticked off as you go

@@ -63,6 +63,7 @@ Then open <http://localhost:5173>.
 | `npm run dev` | Start the app in development mode |
 | `npm run test` | Unit and component tests (Vitest and React Testing Library) |
 | `npm run test:e2e` | Browser tests against the production build (Playwright) |
+| `npm run evidence -- <walkthrough>` | Screenshots and video of a feature walkthrough, at desktop size and 320 px wide (see `AGENTS.md`) |
 | `npm run verify` | Lint, type-check, test, build and browser-test. Fails on the first problem. |
 
 `lint`, `typecheck`, `build` and `preview` are also available on their own.
@@ -90,6 +91,7 @@ src/
   index.css            All styles
 tests/
   unit/ component/ e2e/
+  evidence/            Walkthroughs that record screenshots and video
 .verification/         Where your pack saves its evidence (see its README)
 AGENTS.md              Project context and the evidence adapter for agents
 CLAUDE.md              Loads AGENTS.md into Claude Code

@@ -17,6 +17,7 @@
     "test:e2e": "playwright test",
     "build": "vite build",
     "preview": "vite preview",
+    "evidence": "playwright test -c playwright.evidence.config.ts",
     "verify": "npm run lint && npm run typecheck && npm run test && npm run build && npm run test:e2e"
   },
   "dependencies": {

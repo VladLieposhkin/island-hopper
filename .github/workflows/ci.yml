@@ -55,6 +55,11 @@ jobs:
       - name: Verify (lint, typecheck, unit tests, build, e2e)
         run: npm run verify
 
+      - name: The evidence command records screenshots and video
+        run: |
+          npm run evidence -- tests/evidence/example.spec.ts
+          ls test-results/evidence-example/screenshots/*.png test-results/evidence-example/video/*.webm
+
       - name: Upload Playwright report and traces
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
