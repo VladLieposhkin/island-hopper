@@ -19,3 +19,5 @@ Every pack must leave at least this ([required evidence](https://github.com/calu
 How each kind of evidence is produced in this repository is declared in [`AGENTS.md`](../AGENTS.md). Your pack can add more, such as `report.json` or accessibility scan results.
 
 Whatever your pack writes here is a claim. Check it against the app and `npm run verify` before you trust it.
+
+🔒 Everything here is public once you push it to your fork. Read `transcript.md` before you commit it: it holds the output of every command the agent ran, so remove any secrets, tokens or private paths.
