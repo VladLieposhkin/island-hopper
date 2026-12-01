@@ -23,7 +23,7 @@ runtime_evidence: screenshots/
 | Evidence type | How to produce it here |
 | --- | --- |
 | **Test** | Unit tests in `tests/unit/` and component tests in `tests/component/` (Vitest and React Testing Library, run by `npm run test`). Browser tests in `tests/e2e/` (Playwright, run by `npm run test:e2e`). Query by role and accessible name, as the existing tests do. |
-| **Runtime observation** | Screenshots of the feature in the running app, saved in `.verification/issue-<n>/screenshots/`. Capture them with Playwright against the production build (`npm run build`, then `npm run preview -- --port 4173`), and include a 320 px wide view when the issue mentions small screens. Stop the preview server afterwards. |
+| **Runtime observation** | Screenshots and a video of the feature in the running app. Copy `tests/evidence/example.spec.ts` to `tests/evidence/issue-<n>.spec.ts`, walk through the feature there, and call `shot('<name>')` at each moment worth showing. Then run `npm run evidence -- tests/evidence/issue-<n>.spec.ts`. It builds and serves the production app, runs the walkthrough at desktop size and 320 px wide, saves the screenshots to `.verification/issue-<n>/screenshots/` and a video of each run to `.verification/issue-<n>/video/`, and stops the server. Commit the walkthrough with the evidence. |
 | **Static check** | Lint and type-check results. Both run inside `npm run verify`, so cite the relevant lines of `verify.log`. |
 
 ## Commands
@@ -33,10 +33,12 @@ runtime_evidence: screenshots/
 | `npm run verify` | Lint, type-check, unit and component tests, build, then browser tests. Fails on the first problem. Its full output is `verify.log`. |
 | `npm run test` | Unit and component tests only (fast). |
 | `npm run test:e2e` | Browser tests; builds and serves the app on port 4173 itself. |
+| `npm run evidence -- tests/evidence/issue-<n>.spec.ts` | Runtime evidence: screenshots and video of a walkthrough, at desktop size and 320 px wide. Not part of `verify`. |
 | `npm run dev` | Development server on port 5173. |
 
 ## Gotchas
 
-- `npm run test:e2e` needs port 4173 free, and always starts a fresh server. A leftover `preview` process makes it fail.
+- `npm run test:e2e` and `npm run evidence` need port 4173 free, and always start a fresh server. A leftover `preview` process makes them fail.
+- Walkthroughs in `tests/evidence/` record evidence; they aren't tests. Keep assertions in them only to wait for the right moment, and put the real tests in `tests/unit/`, `tests/component/` or `tests/e2e/`.
 - Never delete, skip or weaken existing tests, and don't use `.only`.
 - Evidence under `.verification/` is committed, even `.log` files (`.gitignore` makes an exception for it).
