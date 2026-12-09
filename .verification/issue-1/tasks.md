@@ -1,0 +1,10 @@
+- [x] Add src/lib/postcard.ts
+- [x] Add handleCopy and repeatable status in App.tsx
+- [x] Add postcard UI in TripPanel.tsx
+- [x] Add postcard styles
+- [x] Add unit tests
+- [x] Add component tests
+- [x] Add e2e tests
+- [x] Add evidence walkthrough
+- [x] Run verify and save verify.log
+- [x] Write report.md and commit

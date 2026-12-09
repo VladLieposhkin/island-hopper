@@ -98,3 +98,32 @@ test.describe('at 320 CSS pixels wide', () => {
     await expectStops(page, ['Paphos', 'Ayia Napa']);
   });
 });
+
+test.describe('trip postcard', () => {
+  test.use({ viewport: { width: 320, height: 640 }, permissions: ['clipboard-read', 'clipboard-write'] });
+
+  test('is written and copied by keyboard, fits at 320 px, and is closed after a reload', async ({ page }) => {
+    await page.goto('/');
+    for (const name of ['Ayia Napa', 'Limassol', 'Nicosia', 'Larnaca', 'Troodos', 'Paphos']) {
+      await page.getByRole('button', { name: `Add ${name} to My Trip` }).click();
+    }
+
+    await page.getByRole('button', { name: 'Write my postcard' }).focus();
+    await page.keyboard.press('Enter');
+    await expect(trip(page).getByRole('heading', { name: 'Greetings from Cyprus!' })).toBeVisible();
+    await expect(trip(page).getByText('6 stops, 0 regrets.')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+
+    await page.getByRole('button', { name: 'Copy postcard' }).focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('status')).toHaveText('Postcard copied.');
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    expect(copied).toBe(
+      'Greetings from Cyprus!\nAyia Napa → Limassol → Nicosia → Larnaca → Troodos → Paphos\n🏖️⛵🏙️🦩⛰️🏛️\n6 stops, 0 regrets.',
+    );
+
+    await page.reload();
+    await expect(trip(page).getByText('6 stops')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Greetings from Cyprus!' })).toHaveCount(0);
+  });
+});

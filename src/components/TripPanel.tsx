@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { findDestination } from '../data/destinations';
+import { buildPostcard } from '../lib/postcard';
 import { formatStopCount, type Direction, type Trip } from '../lib/trip';
 import ResetConfirmation from './ResetConfirmation';
 import TripMap from './TripMap';
@@ -10,6 +11,7 @@ interface TripPanelProps {
   onRemove: (id: string) => void;
   onMove: (id: string, direction: Direction) => void;
   onReset: () => void;
+  onCopyPostcard: () => void;
 }
 
 /** Which control should receive focus after the next render. */
@@ -19,8 +21,9 @@ type PendingFocus =
   | { kind: 'heading' }
   | { kind: 'reset' };
 
-export default function TripPanel({ trip, status, onRemove, onMove, onReset }: TripPanelProps) {
+export default function TripPanel({ trip, status, onRemove, onMove, onReset, onCopyPostcard }: TripPanelProps) {
   const [confirming, setConfirming] = useState(false);
+  const [postcardOpen, setPostcardOpen] = useState(false);
   const pendingFocus = useRef<PendingFocus | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const resetRef = useRef<HTMLButtonElement>(null);
@@ -52,6 +55,10 @@ export default function TripPanel({ trip, status, onRemove, onMove, onReset }: T
     }
     (element ?? headingRef.current)?.focus();
   }, [trip, confirming]);
+
+  // The postcard closes when the trip becomes empty.
+  if (postcardOpen && trip.length === 0) setPostcardOpen(false);
+  const postcard = postcardOpen && trip.length > 0 ? buildPostcard(trip) : null;
 
   const handleMove = (id: string, direction: Direction) => {
     pendingFocus.current = { kind: 'move', id, direction };
@@ -146,6 +153,29 @@ export default function TripPanel({ trip, status, onRemove, onMove, onReset }: T
             );
           })}
         </ol>
+      )}
+
+      {trip.length > 0 && (
+        <button
+          type="button"
+          className="button button--postcard"
+          aria-expanded={postcardOpen}
+          onClick={() => setPostcardOpen(true)}
+        >
+          Write my postcard
+        </button>
+      )}
+
+      {postcard && (
+        <div className="postcard">
+          <h3 className="postcard__heading">{postcard.heading}</h3>
+          <p className="postcard__route">{postcard.route}</p>
+          <p className="postcard__emojis">{postcard.emojis}</p>
+          <p className="postcard__sign-off">{postcard.signOff}</p>
+          <button type="button" className="button" onClick={onCopyPostcard}>
+            Copy postcard
+          </button>
+        </div>
       )}
 
       {trip.length > 0 &&
