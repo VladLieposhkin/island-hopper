@@ -349,6 +349,29 @@ h2 {
   gap: 0.5rem;
 }
 
+/* Postcard */
+
+.postcard-actions {
+  margin-top: var(--space);
+}
+
+.postcard {
+  margin-top: var(--space);
+  padding: var(--space);
+  border: 2px dashed var(--sea);
+  border-radius: 10px;
+  background: var(--sea-light);
+  overflow-wrap: anywhere;
+}
+
+.postcard p {
+  margin-top: 0.35rem;
+}
+
+.postcard .button {
+  margin-top: 0.75rem;
+}
+
 /* Trip map */
 
 .trip-map {

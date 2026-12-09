@@ -98,3 +98,37 @@ test.describe('at 320 CSS pixels wide', () => {
     await expectStops(page, ['Paphos', 'Ayia Napa']);
   });
 });
+
+test('the postcard can be opened and copied with the keyboard only', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Add Nicosia to My Trip' }).focus();
+  await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: 'Add Paphos to My Trip' }).focus();
+  await page.keyboard.press('Enter');
+
+  await page.getByRole('button', { name: 'Write my postcard' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Greetings from Cyprus!' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Copy postcard' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('status')).toHaveText('Postcard copied.');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    'Greetings from Cyprus!\nNicosia → Paphos\n🏙️🏛️\n2 stops, 0 regrets.',
+  );
+});
+
+test.describe('postcard at 320 CSS pixels wide', () => {
+  test.use({ viewport: { width: 320, height: 640 } });
+
+  test('a six-stop postcard does not overflow', async ({ page }) => {
+    await page.goto('/');
+    const adds = page.getByRole('button', { name: /^Add .+ to My Trip$/ });
+    while ((await adds.count()) > 0) await adds.first().click();
+    await page.getByRole('button', { name: 'Write my postcard' }).click();
+    await expect(page.getByRole('heading', { name: 'Greetings from Cyprus!' })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    await expect(page.getByRole('button', { name: 'Copy postcard' })).toBeVisible();
+  });
+});

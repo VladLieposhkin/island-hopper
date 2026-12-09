@@ -1,0 +1,54 @@
+
+> island-hopper@1.0.0 verify
+> npm run lint && npm run typecheck && npm run test && npm run build && npm run test:e2e
+
+
+> island-hopper@1.0.0 lint
+> eslint . --max-warnings 0
+
+
+> island-hopper@1.0.0 typecheck
+> tsc -b
+
+
+> island-hopper@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /Users/v.lieposhkin/AI_project/island-hopper
+
+
+ Test Files  4 passed (4)
+      Tests  50 passed (50)
+   Start at  11:32:23
+   Duration  1.28s (environment 54%, tests 30%, setup 12%, transform 2%, import 2%)
+
+
+> island-hopper@1.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 26 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.67 kB │ gzip:  0.42 kB
+dist/assets/index-Cgm98BMV.css    5.56 kB │ gzip:  1.80 kB
+dist/assets/index-BIafhVX1.js   229.97 kB │ gzip: 72.20 kB
+
+✓ built in 87ms
+
+> island-hopper@1.0.0 test:e2e
+> playwright test
+
+
+Running 6 tests using 5 workers
+
+  ✓  1 [chromium] › tests/e2e/journey.spec.ts:102:1 › the postcard can be opened and copied with the keyboard only (484ms)
+  ✓  5 [chromium] › tests/e2e/journey.spec.ts:61:1 › the trip can be built and reordered with the keyboard only (588ms)
+  ✓  4 [chromium] › tests/e2e/journey.spec.ts:47:1 › the trip survives a page reload (729ms)
+  ✓  3 [chromium] › tests/e2e/journey.spec.ts:86:3 › at 320 CSS pixels wide › has no horizontal scrolling and all controls remain usable (771ms)
+  ✓  2 [chromium] › tests/e2e/journey.spec.ts:17:1 › plan, reorder, remove and reset a trip (1.0s)
+  ✓  6 [chromium] › tests/e2e/journey.spec.ts:125:3 › postcard at 320 CSS pixels wide › a six-stop postcard does not overflow (540ms)
+
+  6 passed (2.7s)
