@@ -8,4 +8,4 @@
 - [x] Add e2e tests (reload, keyboard, 320 px)
 - [x] Run `npm run verify` and fix problems
 - [x] Write `report.md`
-- [ ] Commit
+- [x] Commit
