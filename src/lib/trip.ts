@@ -43,3 +43,13 @@ export function sanitizeTrip(value: unknown, knownIds: readonly string[]): Trip 
 export function formatStopCount(count: number): string {
   return `${count} ${count === 1 ? 'stop' : 'stops'}`;
 }
+
+/** The lines of the trip postcard: heading, route, emojis and sign-off. */
+export function postcardLines(stops: readonly { name: string; emoji: string }[]): string[] {
+  return [
+    'Greetings from Cyprus!',
+    stops.map((stop) => stop.name).join(' → '),
+    stops.map((stop) => stop.emoji).join(''),
+    `${formatStopCount(stops.length)}, 0 regrets.`,
+  ];
+}

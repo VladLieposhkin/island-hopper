@@ -8,6 +8,8 @@ import { addStop, moveStop, removeStop, type Direction, type Trip } from './lib/
 
 const KNOWN_IDS = DESTINATIONS.map((destination) => destination.id);
 
+const COPY_FAILED = "Couldn't copy. Select the text and copy it yourself.";
+
 function nameOf(id: string): string {
   return findDestination(id)?.name ?? id;
 }
@@ -43,6 +45,17 @@ export default function App() {
     setStatus('Trip reset. All stops removed.');
   };
 
+  const handleCopyPostcard = (text: string) => {
+    // Clear first so repeating the same message is announced again.
+    setStatus('');
+    const report = (message: string) => setTimeout(() => setStatus(message), 50);
+    if (!navigator.clipboard?.writeText) return report(COPY_FAILED);
+    navigator.clipboard.writeText(text).then(
+      () => report('Postcard copied.'),
+      () => report(COPY_FAILED),
+    );
+  };
+
   return (
     <>
       <a className="skip-link" href="#trip-heading">
@@ -51,7 +64,9 @@ export default function App() {
       <Header />
       <main className="layout">
         <DestinationList destinations={DESTINATIONS} trip={trip} onAdd={handleAdd} />
-        <TripPanel trip={trip} status={status} onRemove={handleRemove} onMove={handleMove} onReset={handleReset} />
+        <TripPanel trip={trip} status={status} onRemove={handleRemove} onMove={handleMove} onReset={handleReset}
+          onCopyPostcard={handleCopyPostcard}
+        />
       </main>
       <footer className="site-footer">
         <p>Island Hopper is a practice app. Your trip is saved only in this browser.</p>

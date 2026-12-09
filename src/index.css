@@ -424,3 +424,15 @@ h2 {
     transition: background-color 120ms ease-in-out;
   }
 }
+
+.postcard {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 2px dashed currentColor;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.postcard h3 {
+  margin-top: 0;
+}

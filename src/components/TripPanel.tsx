@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { findDestination } from '../data/destinations';
 import { formatStopCount, type Direction, type Trip } from '../lib/trip';
 import ResetConfirmation from './ResetConfirmation';
+import Postcard from './Postcard';
 import TripMap from './TripMap';
 
 interface TripPanelProps {
@@ -10,6 +11,7 @@ interface TripPanelProps {
   onRemove: (id: string) => void;
   onMove: (id: string, direction: Direction) => void;
   onReset: () => void;
+  onCopyPostcard: (text: string) => void;
 }
 
 /** Which control should receive focus after the next render. */
@@ -19,12 +21,16 @@ type PendingFocus =
   | { kind: 'heading' }
   | { kind: 'reset' };
 
-export default function TripPanel({ trip, status, onRemove, onMove, onReset }: TripPanelProps) {
+export default function TripPanel({ trip, status, onRemove, onMove, onReset, onCopyPostcard }: TripPanelProps) {
   const [confirming, setConfirming] = useState(false);
+  const [postcardOpen, setPostcardOpen] = useState(false);
   const pendingFocus = useRef<PendingFocus | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const resetRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
+
+  // An empty trip closes the postcard (adjusting state during render, not in an effect).
+  if (trip.length === 0 && postcardOpen) setPostcardOpen(false);
 
   useEffect(() => {
     const target = pendingFocus.current;
@@ -146,6 +152,19 @@ export default function TripPanel({ trip, status, onRemove, onMove, onReset }: T
             );
           })}
         </ol>
+      )}
+
+      {trip.length > 0 && !postcardOpen && (
+        <button type="button" className="button button--primary" onClick={() => setPostcardOpen(true)}>
+          Write my postcard
+        </button>
+      )}
+
+      {trip.length > 0 && postcardOpen && (
+        <Postcard
+          stops={trip.flatMap((id) => findDestination(id) ?? [])}
+          onCopy={onCopyPostcard}
+        />
       )}
 
       {trip.length > 0 &&
