@@ -3,6 +3,7 @@ import DestinationList from './components/DestinationList';
 import Header from './components/Header';
 import TripPanel from './components/TripPanel';
 import { DESTINATIONS, findDestination } from './data/destinations';
+import { buildPostcard, postcardText } from './lib/postcard';
 import { loadTrip, saveTrip } from './lib/storage';
 import { addStop, moveStop, removeStop, type Direction, type Trip } from './lib/trip';
 
@@ -43,6 +44,19 @@ export default function App() {
     setStatus('Trip reset. All stops removed.');
   };
 
+  const handleCopyPostcard = async () => {
+    const text = postcardText(buildPostcard(trip));
+    // Clear first so pressing Copy again changes the live region and is announced again.
+    setStatus('');
+    let message = 'Postcard copied.';
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      message = "Couldn't copy. Select the text and copy it yourself.";
+    }
+    window.setTimeout(() => setStatus(message), 100);
+  };
+
   return (
     <>
       <a className="skip-link" href="#trip-heading">
@@ -51,7 +65,14 @@ export default function App() {
       <Header />
       <main className="layout">
         <DestinationList destinations={DESTINATIONS} trip={trip} onAdd={handleAdd} />
-        <TripPanel trip={trip} status={status} onRemove={handleRemove} onMove={handleMove} onReset={handleReset} />
+        <TripPanel
+          trip={trip}
+          status={status}
+          onRemove={handleRemove}
+          onMove={handleMove}
+          onReset={handleReset}
+          onCopyPostcard={handleCopyPostcard}
+        />
       </main>
       <footer className="site-footer">
         <p>Island Hopper is a practice app. Your trip is saved only in this browser.</p>

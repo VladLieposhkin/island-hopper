@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { findDestination } from '../data/destinations';
 import { formatStopCount, type Direction, type Trip } from '../lib/trip';
+import Postcard from './Postcard';
 import ResetConfirmation from './ResetConfirmation';
 import TripMap from './TripMap';
 
@@ -10,6 +11,7 @@ interface TripPanelProps {
   onRemove: (id: string) => void;
   onMove: (id: string, direction: Direction) => void;
   onReset: () => void;
+  onCopyPostcard: () => void;
 }
 
 /** Which control should receive focus after the next render. */
@@ -19,8 +21,10 @@ type PendingFocus =
   | { kind: 'heading' }
   | { kind: 'reset' };
 
-export default function TripPanel({ trip, status, onRemove, onMove, onReset }: TripPanelProps) {
+export default function TripPanel({ trip, status, onRemove, onMove, onReset, onCopyPostcard }: TripPanelProps) {
   const [confirming, setConfirming] = useState(false);
+  const [postcardOpen, setPostcardOpen] = useState(false);
+  const postcardHeadingRef = useRef<HTMLHeadingElement>(null);
   const pendingFocus = useRef<PendingFocus | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const resetRef = useRef<HTMLButtonElement>(null);
@@ -52,6 +56,16 @@ export default function TripPanel({ trip, status, onRemove, onMove, onReset }: T
     }
     (element ?? headingRef.current)?.focus();
   }, [trip, confirming]);
+
+  // The postcard closes when the trip empties and stays closed if stops are added again.
+  const hasStops = trip.length > 0;
+  if (!hasStops && postcardOpen) setPostcardOpen(false);
+
+  const handleOpenPostcard = () => {
+    setPostcardOpen(true);
+    // Move focus to the postcard heading once it has rendered, so it is read out.
+    requestAnimationFrame(() => postcardHeadingRef.current?.focus());
+  };
 
   const handleMove = (id: string, direction: Direction) => {
     pendingFocus.current = { kind: 'move', id, direction };
@@ -147,6 +161,14 @@ export default function TripPanel({ trip, status, onRemove, onMove, onReset }: T
           })}
         </ol>
       )}
+
+      {hasStops && (
+        <button type="button" className="button button--primary trip__postcard-button" onClick={handleOpenPostcard}>
+          Write my postcard
+        </button>
+      )}
+
+      {hasStops && postcardOpen && <Postcard ref={postcardHeadingRef} trip={trip} onCopy={onCopyPostcard} />}
 
       {trip.length > 0 &&
         (confirming ? (
