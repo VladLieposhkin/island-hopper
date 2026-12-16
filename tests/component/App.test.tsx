@@ -186,4 +186,67 @@ describe('Island Hopper', () => {
     expect(map.querySelector('[data-place="troodos"] .trip-map__number')).toBeNull();
     expect(map.querySelector('.trip-map__route')).toBeInTheDocument();
   });
+
+  describe('category filter', () => {
+    function destinationNames() {
+      return within(screen.getByRole('region', { name: 'Destinations' }))
+        .getAllByRole('heading', { level: 3 })
+        .map((heading) => heading.textContent);
+    }
+    const option = (name: string) => within(screen.getByRole('group', { name: 'Filter by category' })).getByRole('button', { name });
+
+    it('starts with All chosen, all six destinations and an empty status', () => {
+      setup();
+      expect(option('All')).toHaveAttribute('aria-pressed', 'true');
+      expect(option('Coast')).toHaveAttribute('aria-pressed', 'false');
+      expect(destinationNames()).toHaveLength(6);
+      expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    });
+
+    it('shows only the chosen category and announces the result', async () => {
+      const { user } = setup();
+      await user.click(option('Coast'));
+      expect(destinationNames()).toEqual(['Larnaca', 'Limassol', 'Ayia Napa']);
+      expect(option('Coast')).toHaveAttribute('aria-pressed', 'true');
+      expect(screen.getByRole('status')).toHaveTextContent('Showing 3 Coast destinations');
+
+      await user.click(option('All'));
+      expect(destinationNames()).toHaveLength(6);
+      expect(screen.getByRole('status')).toHaveTextContent('Showing all 6 destinations');
+    });
+
+    it('keeps a stop hidden by the filter in My Trip, the stop count and the map', async () => {
+      const { user } = setup();
+      await user.click(screen.getByRole('button', { name: 'Add Paphos to My Trip' }));
+      await user.click(option('Coast'));
+      expect(screen.queryByRole('heading', { name: 'Paphos' })).not.toBeInTheDocument();
+      expect(tripStops()).toEqual(['Paphos']);
+      expect(within(tripRegion()).getByText('1 stop')).toBeInTheDocument();
+      expect(within(tripRegion()).getByRole('img', { name: /^Map of Cyprus/ })).toHaveAccessibleName(
+        'Map of Cyprus showing your trip: Paphos.',
+      );
+    });
+
+    it('announces nothing when the chosen option is chosen again', async () => {
+      const { user } = setup();
+      await user.click(option('All'));
+      expect(screen.getByRole('status')).toBeEmptyDOMElement();
+
+      await user.click(option('History'));
+      await user.click(screen.getByRole('button', { name: 'Add Paphos to My Trip' }));
+      await user.click(option('History'));
+      expect(screen.getByRole('status')).toHaveTextContent('Added Paphos to My Trip.');
+    });
+
+    it('is not changed by Reset trip', async () => {
+      const { user } = setup();
+      await user.click(screen.getByRole('button', { name: 'Add Paphos to My Trip' }));
+      await user.click(option('History'));
+      await user.click(screen.getByRole('button', { name: 'Reset trip' }));
+      await user.click(screen.getByRole('button', { name: 'Yes, reset trip' }));
+      expect(tripStops()).toEqual([]);
+      expect(option('History')).toHaveAttribute('aria-pressed', 'true');
+      expect(destinationNames()).toEqual(['Paphos']);
+    });
+  });
 });
