@@ -11,12 +11,16 @@ const port = 4173;
 export default defineConfig({
   testDir: './tests/evidence',
   outputDir: './test-results/evidence',
+  // Walkthroughs are paced for people, so they take longer than tests.
+  timeout: 120_000,
   workers: 1,
   retries: 0,
   reporter: 'list',
   use: {
     baseURL: `http://localhost:${port}`,
     browserName: 'chromium',
+    // Pace every click and key press, so a person can follow the video.
+    launchOptions: { slowMo: 400 },
   },
   projects: [
     {

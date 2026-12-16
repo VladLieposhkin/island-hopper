@@ -19,6 +19,13 @@ function slug(text: string) {
 const CAPTION_ID = 'evidence-caption';
 const HIGHLIGHT_ATTRIBUTE = 'data-evidence-highlight';
 
+// How long the video holds each moment, so a person can follow it.
+const HOLD_BEFORE_SHOT_MS = 500; // let transitions finish, so the screenshot isn't caught mid-fade
+const HOLD_AFTER_SHOT_MS = 1500; // keep the moment on screen in the video
+const HOLD_HIGHLIGHT_MS = 800; // show what's about to be used before it's used
+const CAPTION_MIN_MS = 2000;
+const CAPTION_MS_PER_CHARACTER = 60; // about 16 characters a second, a slow reading speed
+
 type Evidence = {
   /** Saves a full-page screenshot as screenshots/<name>-<desktop|small-screen>.png. */
   shot: (name: string) => Promise<void>;
@@ -48,9 +55,11 @@ export const test = base.extend<Evidence>({
         { id: CAPTION_ID, position },
       );
     await provide(async (name) => {
+      await page.waitForTimeout(HOLD_BEFORE_SHOT_MS);
       await pinCaption('absolute');
       await page.screenshot({ path: path.join(folder, `${slug(name)}-${testInfo.project.name}.png`), fullPage: true });
       await pinCaption('fixed');
+      await page.waitForTimeout(HOLD_AFTER_SHOT_MS);
     });
   },
 
@@ -81,6 +90,8 @@ export const test = base.extend<Evidence>({
         },
         { id: CAPTION_ID, text },
       );
+      // Hold the caption long enough to read.
+      if (text) await page.waitForTimeout(Math.max(CAPTION_MIN_MS, text.length * CAPTION_MS_PER_CHARACTER));
     });
   },
 
@@ -99,6 +110,7 @@ export const test = base.extend<Evidence>({
         (element as HTMLElement).style.outlineOffset = '3px';
         element.setAttribute(attribute, '');
       }, HIGHLIGHT_ATTRIBUTE);
+      await page.waitForTimeout(HOLD_HIGHLIGHT_MS);
     });
   },
 
