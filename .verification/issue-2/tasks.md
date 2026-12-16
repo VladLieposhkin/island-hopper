@@ -1,0 +1,10 @@
+- [x] Add `src/lib/filter.ts` with filtering and status wording
+- [x] Add unit tests in `tests/unit/filter.test.ts`
+- [x] Add `CategoryFilter` component and wire it into `DestinationList` and `App`
+- [x] Add filter styles to `src/index.css`
+- [x] Add component tests to `tests/component/App.test.tsx`
+- [x] Add browser tests in `tests/e2e/filter.spec.ts`
+- [x] Add the evidence walkthrough `tests/evidence/issue-2.spec.ts`
+- [x] Run verify and fix problems
+- [x] Record and check runtime evidence
+- [x] Write `report.md`
