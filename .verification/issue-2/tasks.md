@@ -1,0 +1,8 @@
+- [x] Add `CategoryFilter` component
+- [x] Wire filter state and announcements in `App.tsx`
+- [x] Filter the list and render the filter in `DestinationList.tsx`
+- [x] Style the filter in `index.css`
+- [x] Run `npm run verify` and the lock check
+- [x] Write the evidence walkthrough and record screenshots
+- [x] Write `report.md`
+- [x] Commit implementation, then evidence

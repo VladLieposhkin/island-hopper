@@ -1,0 +1,345 @@
+
+> island-hopper@1.0.0 verify
+> npm run lint && npm run typecheck && npm run test && npm run build && npm run test:e2e
+
+
+> island-hopper@1.0.0 lint
+> eslint . --max-warnings 0
+
+
+> island-hopper@1.0.0 typecheck
+> tsc -b
+
+
+> island-hopper@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /Users/v.lieposhkin/AI_project/island-hopper
+
+ ❯ tests/component/CategoryFilter.test.tsx (15 tests | 15 failed) 163ms
+   ❯ Category filter (15)
+     × criterion 1: on first open All is chosen, all six are shown and the status is empty 54ms
+     × criterion 1 (FR-1): the filter sits above the Destinations list 12ms
+     × criterion 2: choosing City shows exactly its destinations 6ms
+     × criterion 2: choosing Coast shows exactly its destinations 5ms
+     × criterion 2: choosing History shows exactly its destinations 5ms
+     × criterion 2: choosing Mountains shows exactly its destinations 5ms
+     × criterion 3: after City, choosing All shows all six again 4ms
+     × criterion 3: after Coast, choosing All shows all six again 5ms
+     × criterion 3: after History, choosing All shows all six again 5ms
+     × criterion 3: after Mountains, choosing All shows all six again 3ms
+     × criterion 4: Space on a focused option chooses it (Enter is covered in the browser test) 3ms
+     × criterion 5: the chosen option is exposed in accessibility state and the result is announced 3ms
+     × criterion 7: stops hidden by the filter stay in My Trip, the count and the map 33ms
+     × edge case: choosing the already-chosen option changes nothing and announces nothing 4ms
+     × edge case: Reset trip clears My Trip and leaves the filter alone 14ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/component/CategoryFilter.test.tsx > Category filter > criterion 1: on first open All is chosen, all six are shown and the status is empty
+AssertionError: option "All" of the category filter: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ option tests/component/CategoryFilter.test.tsx:47:60
+     45|     ...screen.queryAllByRole('button', { name: exact }),
+     46|   ];
+     47|   expect(found, `option "${name}" of the category filter`).toHaveLengt…
+       |                                                            ^
+     48|   return first(found);
+     49| }
+ ❯ tests/component/CategoryFilter.test.tsx:82:47
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  tests/component/CategoryFilter.test.tsx > Category filter > criterion 1 (FR-1): the filter sits above the Destinations list
+AssertionError: option "All" of the category filter: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ option tests/component/CategoryFilter.test.tsx:47:60
+     45|     ...screen.queryAllByRole('button', { name: exact }),
+     46|   ];
+     47|   expect(found, `option "${name}" of the category filter`).toHaveLengt…
+       |                                                            ^
+     48|   return first(found);
+     49| }
+ ❯ tests/component/CategoryFilter.test.tsx:92:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  tests/component/CategoryFilter.test.tsx > Category filter > criterion 2: choosing City shows exactly its destinations
+AssertionError: option "City" of the category filter: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ option tests/component/CategoryFilter.test.tsx:47:60
+     45|     ...screen.queryAllByRole('button', { name: exact }),
+     46|   ];
+     47|   expect(found, `option "${name}" of the category filter`).toHaveLengt…
+       |                                                            ^
+     48|   return first(found);
+     49| }
+ ❯ tests/component/CategoryFilter.test.tsx:99:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  tests/component/CategoryFilter.test.tsx > Category filter > criterion 2: choosing Coast shows exactly its destinations
+AssertionError: option "Coast" of the category filter: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ option tests/component/CategoryFilter.test.tsx:47:60
+     45|     ...screen.queryAllByRole('button', { name: exact }),
+     46|   ];
+     47|   expect(found, `option "${name}" of the category filter`).toHaveLengt…
+       |                                                            ^
+     48|   return first(found);
+     49| }
+ ❯ tests/component/CategoryFilter.test.tsx:99:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  tests/component/CategoryFilter.test.tsx > Category filter > criterion 2: choosing History shows exactly its destinations
+AssertionError: option "History" of the category filter: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ option tests/component/CategoryFilter.test.tsx:47:60
+     45|     ...screen.queryAllByRole('button', { name: exact }),
+     46|   ];
+     47|   expect(found, `option "${name}" of the category filter`).toHaveLengt…
+       |                                                            ^
+     48|   return first(found);
+     49| }
+ ❯ tests/component/CategoryFilter.test.tsx:99:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  tests/component/CategoryFilter.test.tsx > Category filter > criterion 2: choosing Mountains shows exactly its destinations
+AssertionError: option "Mountains" of the category filter: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ option tests/component/CategoryFilter.test.tsx:47:60
+     45|     ...screen.queryAllByRole('button', { name: exact }),
+     46|   ];
+     47|   expect(found, `option "${name}" of the category filter`).toHaveLengt…
+       |                                                            ^
+     48|   return first(found);
+     49| }
+ ❯ tests/component/CategoryFilter.test.tsx:99:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  tests/component/CategoryFilter.test.tsx > Category filter > criterion 3: after City, choosing All shows all six again
+AssertionError: option "City" of the category filter: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ option tests/component/CategoryFilter.test.tsx:47:60
+     45|     ...screen.queryAllByRole('button', { name: exact }),
+     46|   ];
+     47|   expect(found, `option "${name}" of the category filter`).toHaveLengt…
+       |                                                            ^
+     48|   return first(found);
+     49| }
+ ❯ tests/component/CategoryFilter.test.tsx:108:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  tests/component/CategoryFilter.test.tsx > Category filter > criterion 3: after Coast, choosing All shows all six again
+AssertionError: option "Coast" of the category filter: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ option tests/component/CategoryFilter.test.tsx:47:60
+     45|     ...screen.queryAllByRole('button', { name: exact }),
+     46|   ];
+     47|   expect(found, `option "${name}" of the category filter`).toHaveLengt…
+       |                                                            ^
+     48|   return first(found);
+     49| }
+ ❯ tests/component/CategoryFilter.test.tsx:108:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  tests/component/CategoryFilter.test.tsx > Category filter > criterion 3: after History, choosing All shows all six again
+AssertionError: option "History" of the category filter: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ option tests/component/CategoryFilter.test.tsx:47:60
+     45|     ...screen.queryAllByRole('button', { name: exact }),
+     46|   ];
+     47|   expect(found, `option "${name}" of the category filter`).toHaveLengt…
+       |                                                            ^
+     48|   return first(found);
+     49| }
+ ❯ tests/component/CategoryFilter.test.tsx:108:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  tests/component/CategoryFilter.test.tsx > Category filter > criterion 3: after Mountains, choosing All shows all six again
+AssertionError: option "Mountains" of the category filter: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ option tests/component/CategoryFilter.test.tsx:47:60
+     45|     ...screen.queryAllByRole('button', { name: exact }),
+     46|   ];
+     47|   expect(found, `option "${name}" of the category filter`).toHaveLengt…
+       |                                                            ^
+     48|   return first(found);
+     49| }
+ ❯ tests/component/CategoryFilter.test.tsx:108:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  tests/component/CategoryFilter.test.tsx > Category filter > criterion 4: Space on a focused option chooses it (Enter is covered in the browser test)
+AssertionError: option "Coast" of the category filter: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ option tests/component/CategoryFilter.test.tsx:47:60
+     45|     ...screen.queryAllByRole('button', { name: exact }),
+     46|   ];
+     47|   expect(found, `option "${name}" of the category filter`).toHaveLengt…
+       |                                                            ^
+     48|   return first(found);
+     49| }
+ ❯ tests/component/CategoryFilter.test.tsx:117:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  tests/component/CategoryFilter.test.tsx > Category filter > criterion 5: the chosen option is exposed in accessibility state and the result is announced
+AssertionError: option "Coast" of the category filter: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ option tests/component/CategoryFilter.test.tsx:47:60
+     45|     ...screen.queryAllByRole('button', { name: exact }),
+     46|   ];
+     47|   expect(found, `option "${name}" of the category filter`).toHaveLengt…
+       |                                                            ^
+     48|   return first(found);
+     49| }
+ ❯ tests/component/CategoryFilter.test.tsx:131:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+ FAIL  tests/component/CategoryFilter.test.tsx > Category filter > criterion 7: stops hidden by the filter stay in My Trip, the count and the map
+AssertionError: option "Mountains" of the category filter: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ option tests/component/CategoryFilter.test.tsx:47:60
+     45|     ...screen.queryAllByRole('button', { name: exact }),
+     46|   ];
+     47|   expect(found, `option "${name}" of the category filter`).toHaveLengt…
+       |                                                            ^
+     48|   return first(found);
+     49| }
+ ❯ tests/component/CategoryFilter.test.tsx:142:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
+
+ FAIL  tests/component/CategoryFilter.test.tsx > Category filter > edge case: choosing the already-chosen option changes nothing and announces nothing
+AssertionError: option "All" of the category filter: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ option tests/component/CategoryFilter.test.tsx:47:60
+     45|     ...screen.queryAllByRole('button', { name: exact }),
+     46|   ];
+     47|   expect(found, `option "${name}" of the category filter`).toHaveLengt…
+       |                                                            ^
+     48|   return first(found);
+     49| }
+ ❯ tests/component/CategoryFilter.test.tsx:159:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+
+ FAIL  tests/component/CategoryFilter.test.tsx > Category filter > edge case: Reset trip clears My Trip and leaves the filter alone
+AssertionError: option "Coast" of the category filter: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ option tests/component/CategoryFilter.test.tsx:47:60
+     45|     ...screen.queryAllByRole('button', { name: exact }),
+     46|   ];
+     47|   expect(found, `option "${name}" of the category filter`).toHaveLengt…
+       |                                                            ^
+     48|   return first(found);
+     49| }
+ ❯ tests/component/CategoryFilter.test.tsx:175:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  15 failed | 39 passed (54)
+   Start at  12:22:08
+   Duration  1.13s (environment 61%, tests 20%, setup 14%, transform 3%, import 2%)
+

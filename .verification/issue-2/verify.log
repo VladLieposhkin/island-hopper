@@ -1,0 +1,69 @@
+
+> island-hopper@1.0.0 verify
+> npm run lint && npm run typecheck && npm run test && npm run build && npm run test:e2e
+
+
+> island-hopper@1.0.0 lint
+> eslint . --max-warnings 0
+
+
+> island-hopper@1.0.0 typecheck
+> tsc -b
+
+
+> island-hopper@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /Users/v.lieposhkin/AI_project/island-hopper
+
+
+ Test Files  4 passed (4)
+      Tests  54 passed (54)
+   Start at  12:25:54
+   Duration  1.10s (environment 51%, tests 31%, setup 14%, import 2%, transform 2%)
+
+
+> island-hopper@1.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 26 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.67 kB │ gzip:  0.42 kB
+dist/assets/index-CvEmH1Rp.css    5.54 kB │ gzip:  1.79 kB
+dist/assets/index-BAhNt-lT.js   229.58 kB │ gzip: 72.10 kB
+
+✓ built in 96ms
+
+> island-hopper@1.0.0 test:e2e
+> playwright test
+
+
+Running 21 tests using 5 workers
+
+  ✓   1 [chromium] › tests/e2e/category-filter.spec.ts:61:1 › criterion 1: first open has All chosen, six destinations and an empty status (583ms)
+  ✓   2 [chromium] › tests/e2e/category-filter.spec.ts:76:3 › criterion 2: choosing City shows exactly its destinations (761ms)
+  ✓   5 [chromium] › tests/e2e/category-filter.spec.ts:76:3 › criterion 2: choosing Coast shows exactly its destinations (768ms)
+  ✓   4 [chromium] › tests/e2e/category-filter.spec.ts:83:3 › criterion 3: after City, choosing All shows all six again (855ms)
+  ✓   3 [chromium] › tests/e2e/category-filter.spec.ts:83:3 › criterion 3: after Coast, choosing All shows all six again (867ms)
+  ✓   6 [chromium] › tests/e2e/category-filter.spec.ts:76:3 › criterion 2: choosing History shows exactly its destinations (339ms)
+  ✓   7 [chromium] › tests/e2e/category-filter.spec.ts:83:3 › criterion 3: after History, choosing All shows all six again (605ms)
+  ✓   8 [chromium] › tests/e2e/category-filter.spec.ts:76:3 › criterion 2: choosing Mountains shows exactly its destinations (578ms)
+  ✓  11 [chromium] › tests/e2e/category-filter.spec.ts:123:1 › criterion 4: Enter also chooses an option (502ms)
+  ✓   9 [chromium] › tests/e2e/category-filter.spec.ts:83:3 › criterion 3: after Mountains, choosing All shows all six again (629ms)
+  ✓  10 [chromium] › tests/e2e/category-filter.spec.ts:93:1 › criterion 4: Tab reaches the filter and Space chooses every option, with focus visible (896ms)
+  ✓  14 [chromium] › tests/e2e/category-filter.spec.ts:158:1 › criterion 8: after a reload the filter is back to All and is not saved (463ms)
+  ✓  13 [chromium] › tests/e2e/category-filter.spec.ts:140:1 › criterion 7: a stop hidden by the filter stays in My Trip, the count and the map (570ms)
+  ✓  15 [chromium] › tests/e2e/category-filter.spec.ts:172:1 › edge case: choosing the already-chosen option announces nothing new (459ms)
+  ✓  12 [chromium] › tests/e2e/category-filter.spec.ts:131:1 › criterion 5: chosen option is in the accessibility state and the result is announced (758ms)
+  ✓  16 [chromium] › tests/e2e/category-filter.spec.ts:183:1 › edge case: Reset trip leaves the filter as it was (517ms)
+  ✓  20 [chromium] › tests/e2e/journey.spec.ts:61:1 › the trip can be built and reordered with the keyboard only (337ms)
+  ✓  19 [chromium] › tests/e2e/journey.spec.ts:47:1 › the trip survives a page reload (547ms)
+  ✓  17 [chromium] › tests/e2e/category-filter.spec.ts:197:3 › at 320 CSS pixels wide › criterion 6: all five options are visible and usable with no sideways scrolling (610ms)
+  ✓  18 [chromium] › tests/e2e/journey.spec.ts:17:1 › plan, reorder, remove and reset a trip (719ms)
+  ✓  21 [chromium] › tests/e2e/journey.spec.ts:86:3 › at 320 CSS pixels wide › has no horizontal scrolling and all controls remain usable (457ms)
+
+  21 passed (4.5s)
