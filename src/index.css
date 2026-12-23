@@ -129,6 +129,26 @@ h2 {
   color: var(--sea-dark);
 }
 
+/* Category filter */
+
+.filter {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter__option {
+  padding-inline: 0.75rem;
+}
+
+.button.filter__option--chosen,
+.button.filter__option--chosen:hover {
+  background: var(--sea-dark);
+  border-color: var(--sea-dark);
+  color: var(--white);
+}
+
 /* Destination cards */
 
 .destinations__grid {
